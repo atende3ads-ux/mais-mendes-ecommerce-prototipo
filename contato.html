@@ -9,13 +9,16 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap">
-  <link rel="stylesheet" href="assets/css/style.css?v=20261116a">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261202a">
 </head>
 <body data-pagina="contato">
   <div id="cabecalho"></div>
 
-  <!-- Contato (página nativa da Nuvemshop, com formulário) + endereço e mapa da loja.
-       "Trabalhe conosco" tem página própria (trabalhe.html). -->
+  <!-- Contato + endereço e mapa da loja. "Trabalhe conosco" tem página própria (trabalhe.html).
+       Formulário (retorno do cliente em 02/12/2026): o da LP do CREA-GO sem o nº do registro, identificando CPF ou
+       CNPJ. O formulário nativo de contato da Nuvemshop só tem nome, e-mail, telefone e mensagem: na loja, este vai
+       como formulário próprio no tema, enviando para o RD Station como a LP. Campos em assets/js/app.js (formAtendimento).
+       Horários enviados pelo cliente no mesmo PDF. -->
   <main id="conteudo">
     <section class="pag-hero">
       <div class="pag-hero-foto" style="background-image:url('assets/img/empresa/showroom.jpg');background-position:60% 50%"></div>
@@ -23,7 +26,7 @@
         <nav class="trilha" aria-label="Você está em"><a href="index.html">Início</a><i data-ico="right" data-tam="14"></i><span>Fale conosco</span></nav>
         <span class="tag"><span>Atendimento de quem entende de obra</span></span>
         <h1>Fale com a <em>Mais Mendes</em></h1>
-        <p>Dúvida técnica, orçamento para empresa, crítica ou sugestão. Escolha o canal que preferir.</p>
+        <p>Dúvida técnica, compra para obra ou empresa, crítica ou sugestão. Escolha o canal que preferir.</p>
       </div>
     </section>
 
@@ -43,34 +46,9 @@
     <section class="secao secao-g" id="formulario">
       <div class="container contato-grade">
         <div class="form-caixa">
-          <h2>Envie sua mensagem</h2>
-          <p>Respondemos por e-mail ou WhatsApp em até 1 dia útil. Quer trabalhar com a gente? Veja <a href="trabalhe.html" style="color:var(--preto);font-weight:700;text-decoration:underline">Trabalhe conosco</a>.</p>
-          <form class="form" data-simular="contato-ok">
-            <div class="campo campo-cheio">
-              <label for="assunto">Assunto</label>
-              <select id="assunto" name="assunto" required>
-                <option value="duvida">Dúvida sobre um produto ou pedido</option>
-                <option value="empresa">Orçamento para empresa (CNPJ)</option>
-                <option value="critica">Crítica ou sugestão</option>
-              </select>
-            </div>
-            <div class="campo"><label for="nome">Nome</label><input id="nome" name="nome" autocomplete="name" required></div>
-            <div class="campo"><label for="tel">WhatsApp ou telefone</label><input id="tel" name="tel" type="tel" autocomplete="tel" inputmode="tel" required></div>
-            <div class="campo campo-cheio"><label for="email">E-mail</label><input id="email" name="email" type="email" autocomplete="email" required></div>
-            <div class="campo campo-cheio"><label for="msg">Mensagem</label><textarea id="msg" name="msg" required placeholder="Conte como podemos ajudar. Se for sobre um pedido, informe o número."></textarea></div>
-            <div class="form-pe">
-              <button class="btn btn-primario">Enviar mensagem</button>
-              <p>Usamos seus dados só para responder a este contato. Veja a <a href="privacidade.html" style="text-decoration:underline">política de privacidade</a>.</p>
-            </div>
-          </form>
-          <template id="contato-ok">
-            <div class="form-ok" role="status">
-              <i data-ico="check" data-tam="40"></i>
-              <strong>Mensagem enviada</strong>
-              <p>Obrigado! Nossa equipe responde em até 1 dia útil. Se for urgente, chame no WhatsApp.</p>
-              <a class="btn btn-escuro btn-p" href="categoria.html">Voltar para a loja</a>
-            </div>
-          </template>
+          <h2>Solicite seu atendimento</h2>
+          <p>Leva menos de 1 minuto. Campos com <span class="obrig">*</span> são obrigatórios. Respondemos por WhatsApp ou e-mail em até 1 dia útil.</p>
+          <div data-form-atendimento=""></div>
         </div>
 
         <div class="loja-info" id="loja">
@@ -79,8 +57,9 @@
             src="https://www.google.com/maps/embed?origin=mfe&amp;pb=!1m2!2m1!1sRua+Ant%C3%B4nio+Carlos,+Setor+Capuava,+Goi%C3%A2nia+-+GO,+74450-360"></iframe>
           <p><strong style="color:var(--preto)">Rua Antônio Carlos, Qd. 82, Lt. 12, nº <span class="confirmar" title="Confirmar com o cliente: nº 305 no site atual e nº 275 no cartão CNPJ">305</span></strong><br>Setor Capuava · Goiânia/GO · CEP 74450-360</p>
           <dl class="horarios">
-            <div><dt>Segunda a sexta</dt><dd><span class="confirmar" title="Horário sugerido no documento de políticas, a confirmar">8h às 18h</span></dd></div>
-            <div><dt>Sábado</dt><dd><span class="confirmar" title="Horário a confirmar com o cliente">a confirmar</span></dd></div>
+            <div><dt>Segunda a sexta</dt><dd><span class="confirmar" title="O PDF do cliente (02/12) lista segunda, quarta, quinta e sexta, das 8h às 18h, e não cita a terça-feira. Confirmar se a loja abre na terça.">8h às 18h</span></dd></div>
+            <div><dt>Sábado</dt><dd>8h às 12h</dd></div>
+            <div><dt>Domingo</dt><dd>Fechado</dd></div>
             <div><dt>Retirada de pedidos</dt><dd>Avisamos quando estiver separado</dd></div>
           </dl>
           <div class="hero-botoes">
@@ -94,13 +73,15 @@
     <section class="secao secao-cinza secao-m" aria-label="Atalhos de ajuda">
       <div class="container">
         <div class="sec-cab"><div><h2 class="sec-titulo">Talvez a resposta já esteja aqui</h2></div></div>
-        <div class="cartoes" style="--col:3">
+        <div class="cartoes" style="--col:4">
           <a class="cartao" href="frete.html"><span class="cartao-ico"><i data-ico="truck" data-tam="26"></i></span>
             <h3>Frete e prazo</h3><p>Entrega em até 24h na Grande Goiânia e grátis a partir de R$ 200.</p></a>
           <a class="cartao" href="trocas.html"><span class="cartao-ico"><i data-ico="shield" data-tam="26"></i></span>
             <h3>Trocas e devoluções</h3><p>7 dias para desistir e 30 dias para trocar sobra de obra lacrada.</p></a>
           <a class="cartao" href="empresas.html"><span class="cartao-ico"><i data-ico="building" data-tam="26"></i></span>
-            <h3>Compras com CNPJ</h3><p>Preço de empresa, nota fiscal e frete grátis a partir de R$ 1.000.</p></a>
+            <h3>Compre com seu CNPJ</h3><p>Preço de empresa, nota fiscal e frete grátis a partir de R$ 1.000.</p></a>
+          <a class="cartao" href="trabalhe.html"><span class="cartao-ico"><i data-ico="user" data-tam="26"></i></span>
+            <h3>Trabalhe conosco</h3><p>Cadastre seu currículo no nosso banco de talentos.</p></a>
         </div>
       </div>
     </section>
@@ -108,7 +89,7 @@
 
   <footer class="rodape" id="rodape"></footer>
 
-  <script src="assets/js/data.js?v=20261116a"></script>
-  <script src="assets/js/app.js?v=20261116a"></script>
+  <script src="assets/js/data.js?v=20261202a"></script>
+  <script src="assets/js/app.js?v=20261202a"></script>
 </body>
 </html>

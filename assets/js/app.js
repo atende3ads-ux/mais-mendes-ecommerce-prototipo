@@ -1,5 +1,7 @@
 /* Mais Mendes — protótipo do e-commerce.
-   Cabeçalho, rodapé e "Meu orçamento" são compartilhados pelas três páginas.
+   Cabeçalho, rodapé e "Meu carrinho" são compartilhados por todas as páginas.
+   02/12/2026: "orçamento" virou "carrinho" em toda a loja e "Venda para empresas (CNPJ)" virou "Compre com seu CNPJ"
+   (PDF de retorno do cliente).
    Frete, prazos e a maior parte dos preços são ILUSTRATIVOS (ver PLANO-ECOMMERCE.md). */
 (function () {
   'use strict';
@@ -140,7 +142,7 @@
   const pesado = (p) => p.sub === 'Tubos' || p.cat === 'Argamassas';
   const RETIRADA = { id: 'retirada', nome: 'Retirar na loja · Setor Capuava', preco: 0, prazo: 'Avisamos quando o pedido estiver separado' };
 
-  // valor: produtos do orçamento, sem o frete. Na página do produto (valor nulo) a regra aparece por extenso.
+  // valor: produtos do carrinho, sem o frete. Na página do produto (valor nulo) a regra aparece por extenso.
   function fretes(c, valor, itens) {
     if (grandeGoiania(c)) {
       const entrega = { id: 'entrega', nome: 'Entrega Mais Mendes', prazo: 'Em até 24h após a aprovação do pagamento' };
@@ -254,7 +256,7 @@
     <div class="topo"><div class="container">
       <ul>
         <li><a href="clube.html">Clube Mais Mendes</a></li>
-        <li><a href="empresas.html">Venda para empresas (CNPJ)</a></li>
+        <li><a href="empresas.html">Compre com seu CNPJ</a></li>
         <li><a href="historia.html">Nossa história</a></li>
         <li><a href="blog.html">Blog</a></li>
       </ul>
@@ -275,9 +277,9 @@
         </form>
         <div class="cab-acoes">
           <a class="cab-acao cab-conta" href="#">${ico('user')}<span><small>Entre ou cadastre-se</small><strong>Minha conta</strong></span></a>
-          <button class="cab-acao cab-orc" data-acao="abrir-orc" aria-label="Abrir meu orçamento">
+          <button class="cab-acao cab-orc" data-acao="abrir-orc" aria-label="Abrir meu carrinho">
             <span class="ico-wrap">${ico('cart')}<span class="contador" data-contador hidden>0</span></span>
-            <span class="txt"><small>Meu orçamento</small><strong data-total>R$ 0,00</strong></span>
+            <span class="txt"><small>Meu carrinho</small><strong data-total>R$ 0,00</strong></span>
           </button>
         </div>
       </div>
@@ -321,7 +323,7 @@
         </ul>
         <h3 class="rodape-h3-2">Mais Mendes</h3><ul>
           <li><a href="historia.html">Nossa história</a></li>
-          <li><a href="empresas.html">Para empresas (CNPJ)</a></li>
+          <li><a href="empresas.html">Compre com seu CNPJ</a></li>
           <li><a href="clube.html">Clube Mais Mendes</a></li>
           <li><a href="blog.html">Blog</a></li>
           <li><a href="contato.html">Fale conosco</a></li>
@@ -331,6 +333,7 @@
           <li>${ico('phone', 18)}<span>${FONE}</span></li>
           <li>${ico('mail', 18)}<span>comercial@maismendesdistribuidora.com.br</span></li>
           <li>${ico('pin', 18)}<span>Rua Antônio Carlos, Qd. 82 · Setor Capuava<br>Goiânia/GO · CEP 74450-360</span></li>
+          <li>${ico('clock', 18)}<span>Seg. a sex., 8h às 18h<br>Sáb., 8h às 12h · Dom., fechado</span></li>
         </ul></div>
       </div>
       <div class="rodape-base">
@@ -345,7 +348,7 @@
     return `
     <div class="fundo" id="fundo" data-acao="fechar"></div>
     <aside class="gaveta" id="gaveta-orc" role="dialog" aria-modal="true" aria-labelledby="orc-titulo" hidden>
-      <div class="gaveta-cab"><h2 id="orc-titulo">Meu orçamento</h2><button data-acao="fechar" aria-label="Fechar">${ico('x')}</button></div>
+      <div class="gaveta-cab"><h2 id="orc-titulo">Meu carrinho</h2><button data-acao="fechar" aria-label="Fechar">${ico('x')}</button></div>
       <div class="gaveta-corpo" id="orc-corpo"></div>
       <div class="gaveta-pe" id="orc-pe"></div>
     </aside>
@@ -353,23 +356,23 @@
       <div class="gaveta-cab"><h2>Categorias</h2><button data-acao="fechar" aria-label="Fechar">${ico('x')}</button></div>
       <div class="gaveta-corpo">
         ${CATS.map((c) => `<div class="menu-cat"><a href="${urlCat(c)}">${ico(c.icone, 22)} ${c.nome}</a></div>`).join('')}
-        <div class="menu-apoio"><a href="#">Minha conta</a><a href="empresas.html">Para empresas (CNPJ)</a><a href="clube.html">Clube Mais Mendes</a><a href="historia.html">Nossa história</a><a href="blog.html">Blog</a><a href="duvidas.html">Ajuda</a><a href="contato.html">Fale conosco e nossa loja</a></div>
+        <div class="menu-apoio"><a href="#">Minha conta</a><a href="empresas.html">Compre com seu CNPJ</a><a href="clube.html">Clube Mais Mendes</a><a href="historia.html">Nossa história</a><a href="blog.html">Blog</a><a href="duvidas.html">Ajuda</a><a href="contato.html">Fale conosco e nossa loja</a></div>
       </div>
     </aside>
     <div class="barra" id="barra" role="status">
       <div><small data-barra-itens></small><strong data-total></strong></div>
-      <button class="btn btn-primario btn-p" data-acao="abrir-orc">Ver orçamento</button>
+      <button class="btn btn-primario btn-p" data-acao="abrir-orc">Ver carrinho</button>
     </div>
     <a class="zap" href="#" data-acao="zap" aria-label="Falar com a Mais Mendes no WhatsApp">${ico('whatsapp', 30)}</a>
     <div class="aviso-flutuante" id="toast" role="status" aria-live="polite"></div>`;
   }
 
-  /* ---------- Meu orçamento ---------- */
+  /* ---------- Meu carrinho ---------- */
   function desenharOrcamento() {
     const corpo = $('#orc-corpo'), pe = $('#orc-pe');
     if (!orc.length) {
       corpo.innerHTML = `<div class="orc-vazio">${ico('cart', 56)}
-        <strong>Seu orçamento está vazio</strong>
+        <strong>Seu carrinho está vazio</strong>
         <p>Adicione produtos e veja aqui o total, o frete e o prazo de entrega.</p>
         <a class="btn btn-primario" href="categoria.html">Ver produtos</a></div>`;
       pe.innerHTML = '';
@@ -400,7 +403,7 @@
         <div class="pix"><span>No Pix ou no CNPJ (${pct(DESCONTO_PIX)} de desconto)</span><span>${brl(noPix(sub) + valorFrete(f))}</span></div>
       </div>
       <button class="btn btn-primario btn-bloco" data-acao="finalizar">Finalizar compra</button>
-      <button class="btn btn-linha btn-bloco" data-acao="enviar-zap">${ico('whatsapp', 20)} Enviar orçamento pelo WhatsApp</button>`;
+      <button class="btn btn-linha btn-bloco" data-acao="enviar-zap">${ico('whatsapp', 20)} Enviar carrinho pelo WhatsApp</button>`;
   }
 
   function textoOrcamento() {
@@ -410,7 +413,7 @@
       const v = Object.values(i.opts).join(', ');
       return `• ${i.qtd}x ${p.nome}${v ? ` (${v})` : ''} — ${brl(i.qtd * precoAtual(p, i.opts))}`;
     });
-    return ['Olá! Quero fechar este orçamento:', '', ...linhas, '', `Subtotal: ${brl(subtotal())}`,
+    return ['Olá! Quero fechar esta compra:', '', ...linhas, '', `Subtotal: ${brl(subtotal())}`,
       f ? `Frete (${cepMascara(cep)}): ${precoFrete(f)} — ${f.nome}, ${f.prazo.toLowerCase()}` : 'Frete: a calcular',
       `Total: ${brl(subtotal() + valorFrete(f))}`,
       `No Pix ou no CNPJ: ${brl(noPix(subtotal()) + valorFrete(f))}`].join('\n');
@@ -420,7 +423,7 @@
     const n = qtdTotal();
     $$('[data-total]').forEach((e) => { e.textContent = brl(subtotal()); });
     $$('[data-contador]').forEach((e) => { e.textContent = n; e.hidden = !n; });
-    $('[data-barra-itens]').textContent = `Seu orçamento · ${plural(n, 'item', 'itens')}`;
+    $('[data-barra-itens]').textContent = `Seu carrinho · ${plural(n, 'item', 'itens')}`;
     const aberta = $('#gaveta-orc').classList.contains('aberto');
     $('#barra').classList.toggle('visivel', n > 0 && !aberta);
     document.body.classList.toggle('com-barra', n > 0);
@@ -473,11 +476,12 @@
         <img src="${IMG}banners/categoria-${fotoCat[c.slug]}.jpg" alt="" width="900" height="675" loading="lazy">
         <strong>${c.nome}</strong><span>Ver ${plural(c.total, 'produto', 'produtos')} ${ico('right', 16)}</span>
       </a>`).join('');
+    // "Mais procurados" mistura categorias; elétrica e hidráulica têm vitrines próprias (data-produtos no HTML)
     $('#mais-procurados').innerHTML = destaque([
-      'cabo-flexivel-450-750v-lamesa-rolo-100-m', 'disjuntor-unipolar-din-3-ka-tramontina',
-      'tomada-2p-t-10a-250v-linha-aria-tramontina', 'tubo-pvc-esgoto-primario-100-mm-krona-barra-6-m',
-      'lampada-led-bulbo-e27-6500k-tramontina', 'sifao-sanfonado-universal-krona',
-      'argamassa-colante-cinza-20-kg-precon', 'adesivo-plastico-para-pvc-com-pincel-krona']);
+      'cabo-flexivel-450-750v-lamesa-rolo-100-m', 'lampada-led-bulbo-e27-6500k-tramontina',
+      'sifao-sanfonado-universal-krona', 'argamassa-colante-cinza-20-kg-precon',
+      'interruptor-inteligente-onne-smart-tramontina', 'painel-led-de-embutir-quadrado-30x30-cm-pop-blumenau',
+      'adesivo-plastico-para-pvc-com-pincel-krona', 'engate-flexivel-pvc-1-2-krona']);
     $('#ferramentas').innerHTML = destaque([
       'parafusadeira-e-furadeira-de-impacto-20v-stanley', 'furadeira-de-impacto-1-2-710w-dewalt',
       'martelete-perfurador-sds-800w-26-mm-stanley', 'furadeira-de-impacto-13-mm-800w-wesco']);
@@ -485,6 +489,11 @@
         <span class="cat-ico">${ico(c.icone, 26)}</span>
         <span><strong>${c.nome}</strong><small>${c.subs.length ? c.subs.join(' · ') : 'AC-I · AC-II · AC-III'}</small></span>
       </a>`).join('');
+    // Vitrines por categoria: atalhos para as subcategorias embaixo do título
+    $$('[data-subs]').forEach((el) => {
+      const c = CATS.find((x) => x.slug === el.dataset.subs);
+      if (c) el.innerHTML = c.subs.map((s) => `<a href="${urlCat(c, s)}">${s}</a>`).join('');
+    });
     // Marcas parceiras: logos em faixa contínua; a segunda cópia só existe para o laço não ter emenda
     const logos = MARCAS.map(([m, largura]) => {
       const h = alturaLogo(largura);
@@ -527,7 +536,7 @@
   const DEPOIMENTOS = [
     ['Rodrigo A.', 'Eletricista', 5, 'Chegou no mesmo dia', 'Fiz o pedido de manhã e à tarde o material estava na obra. Veio tudo conferido, sem faltar nada.'],
     ['Fernanda L.', 'Engenheira civil', 5, 'Atendimento de quem entende', 'Tirei a dúvida da bitola do cabo pelo WhatsApp antes de comprar. Me indicaram o certo, sem empurrar o mais caro.'],
-    ['Paulo R.', 'Mestre de obras', 5, 'Orçamento sem enrolação', 'Montei a lista no site, vi o frete na hora e fechei. Não precisei esperar ninguém me retornar.'],
+    ['Paulo R.', 'Mestre de obras', 5, 'Compra sem enrolação', 'Montei a lista no site, vi o frete na hora e fechei. Não precisei esperar ninguém me retornar.'],
     ['Marina S.', 'Compras · construtora', 5, 'Facilita a compra da empresa', 'Compramos com o CNPJ da construtora e a nota vem certinha. Ajuda muito no controle de cada obra.'],
     ['João V.', 'Reforma em casa', 4, 'Tudo num pedido só', 'Elétrica, hidráulica e ferramenta no mesmo carrinho. Economizei tempo e um frete.'],
     ['Luciana M.', 'Arquiteta', 5, 'Retirada rápida na loja', 'Comprei pelo site e retirei no Setor Capuava. Quando cheguei, o pedido já estava separado.'],
@@ -681,7 +690,7 @@
               <input id="qtd" type="number" inputmode="numeric" min="1" max="9999" value="1" aria-label="Quantidade">
               <button type="button" data-passo="1" aria-label="Aumentar">${ico('plus', 18)}</button>
             </div>
-            <button class="btn btn-primario" id="add-produto">Adicionar ao orçamento</button>
+            <button class="btn btn-primario" id="add-produto">Adicionar ao carrinho</button>
           </div>
           <p class="disponivel">${ico('check', 18)} Disponível para entrega e retirada</p>
           <div class="caixa"><h2>${ico('truck', 20)} Calcule frete e prazo</h2><div data-frete-produto="${p.slug}"></div></div>
@@ -711,7 +720,7 @@
     });
     $('#add-produto').addEventListener('click', () => {
       adicionar(p.slug, { ...sel }, qtd());
-      avisar(`${plural(qtd(), 'unidade adicionada', 'unidades adicionadas')} ao seu orçamento.`);
+      avisar(`${plural(qtd(), 'unidade adicionada', 'unidades adicionadas')} ao seu carrinho.`);
       campo.value = 1;
     });
   }
@@ -727,7 +736,60 @@
   ];
   const arquivo = () => location.pathname.split('/').pop() || 'index.html';
 
+  /* Formulário de atendimento (retorno do cliente em 02/12/2026): o mesmo da LP do CREA-GO, sem o nº do registro e
+     perguntando se a pessoa compra como CPF ou CNPJ. Entra no lugar de <div data-form-atendimento="assunto">, em
+     Fale conosco e no Clube. A LP envia para o RD Station (conversão "lp-crea-go-mais-mendes"); na loja, o mesmo
+     caminho, com um identificador próprio. O formulário nativo de contato da Nuvemshop não tem esses campos.
+     Na URL, ?tipo=cnpj&assunto=compra já deixa as escolhas marcadas (link de "Falar com um consultor"). */
+  const UFS = [['AC', 'Acre'], ['AL', 'Alagoas'], ['AP', 'Amapá'], ['AM', 'Amazonas'], ['BA', 'Bahia'], ['CE', 'Ceará'],
+    ['DF', 'Distrito Federal'], ['ES', 'Espírito Santo'], ['GO', 'Goiás'], ['MA', 'Maranhão'], ['MT', 'Mato Grosso'],
+    ['MS', 'Mato Grosso do Sul'], ['MG', 'Minas Gerais'], ['PA', 'Pará'], ['PB', 'Paraíba'], ['PR', 'Paraná'],
+    ['PE', 'Pernambuco'], ['PI', 'Piauí'], ['RJ', 'Rio de Janeiro'], ['RN', 'Rio Grande do Norte'], ['RS', 'Rio Grande do Sul'],
+    ['RO', 'Rondônia'], ['RR', 'Roraima'], ['SC', 'Santa Catarina'], ['SP', 'São Paulo'], ['SE', 'Sergipe'], ['TO', 'Tocantins']];
+  const AREAS = ['Obra ou reforma da minha casa', 'Construtora, construtor ou empreiteiro', 'Engenharia ou arquitetura',
+    'Eletricista ou instalador', 'Encanador ou instalador hidráulico', 'Loja ou revenda', 'Indústria',
+    'Condomínio ou administradora', 'Outra área'];
+  const ASSUNTOS = [['compra', 'Cotação para obra ou empresa'], ['produto', 'Dúvida sobre um produto'],
+    ['pedido', 'Pedido já feito: entrega, troca ou nota fiscal'], ['clube', 'Clube Mais Mendes'], ['sugestao', 'Crítica ou sugestão']];
+  function formAtendimento(el) {
+    const assunto = params.get('assunto') || el.dataset.formAtendimento;
+    const tipo = params.get('tipo') || el.dataset.tipo || '';
+    const ob = '<span class="obrig" aria-hidden="true">*</span>';
+    const opcoes = (lista, sel) => lista.map(([v, n]) => `<option value="${v}" ${v === sel ? 'selected' : ''}>${n}</option>`).join('');
+    el.outerHTML = `<form class="form" data-simular="atendimento-ok">
+        <div class="campo"><label for="at-nome">Nome completo ${ob}</label><input id="at-nome" name="nome" autocomplete="name" required></div>
+        <div class="campo"><label for="at-tel">Telefone ou WhatsApp ${ob}</label><input id="at-tel" name="telefone" type="tel" autocomplete="tel" inputmode="tel" placeholder="(62) 90000-0000" required></div>
+        <div class="campo campo-cheio"><label for="at-email">E-mail ${ob}</label><input id="at-email" name="email" type="email" autocomplete="email" required></div>
+        <fieldset class="campo campo-cheio"><legend class="rotulo">Você compra como? ${ob}</legend>
+          <div class="pilulas">
+            <label><input type="radio" name="tipo" value="cpf" required ${tipo === 'cpf' ? 'checked' : ''}><span>Pessoa física (CPF)</span></label>
+            <label><input type="radio" name="tipo" value="cnpj" ${tipo === 'cnpj' ? 'checked' : ''}><span>Empresa (CNPJ)</span></label>
+          </div>
+        </fieldset>
+        <div class="campo" data-mostrar-se="tipo=cnpj" hidden><label for="at-cnpj">CNPJ ${ob}</label><input id="at-cnpj" name="cnpj" inputmode="numeric" placeholder="00.000.000/0000-00" required></div>
+        <div class="campo" data-mostrar-se="tipo=cnpj" hidden><label for="at-empresa">Nome da empresa</label><input id="at-empresa" name="empresa" autocomplete="organization"></div>
+        <div class="campo"><label for="at-area">Área de atuação ${ob}</label><select id="at-area" name="area" required><option value="">Selecione</option>${AREAS.map((a) => `<option>${a}</option>`).join('')}</select></div>
+        <div class="campo"><label for="at-uf">Qual estado? ${ob}</label><select id="at-uf" name="estado" autocomplete="address-level1" required><option value="">Selecione</option>${opcoes(UFS.map(([s, n]) => [s, `${n} (${s})`]))}</select></div>
+        <div class="campo campo-cheio"><label for="at-assunto">Como podemos ajudar? ${ob}</label><select id="at-assunto" name="assunto" required><option value="">Selecione</option>${opcoes(ASSUNTOS, assunto)}</select></div>
+        <div class="campo campo-cheio"><label for="at-msg">Mensagem <small>(opcional)</small></label><textarea id="at-msg" name="mensagem" placeholder="Conte o que você precisa. Se for sobre um pedido, informe o número."></textarea></div>
+        <label class="campo-check campo-cheio"><input type="checkbox" name="consentimento" required> <span>Autorizo o contato da Mais Mendes pelos canais informados e declaro estar ciente do tratamento dos meus dados conforme a <a href="privacidade.html">Política de Privacidade</a>.</span></label>
+        <div class="form-pe">
+          <button class="btn btn-primario">Falar com um consultor ${ico('right', 18)}</button>
+          <p>Seus dados estão seguros e serão usados apenas para o atendimento.</p>
+        </div>
+      </form>
+      <template id="atendimento-ok">
+        <div class="form-ok" role="status">
+          <i data-ico="check" data-tam="40"></i>
+          <strong>Recebemos seu pedido de atendimento</strong>
+          <p>Um consultor fala com você pelo WhatsApp ou por e-mail em até 1 dia útil. Se for urgente, chame no WhatsApp.</p>
+          <a class="btn btn-escuro btn-p" href="categoria.html">Voltar para a loja</a>
+        </div>
+      </template>`;
+  }
+
   function paginasInstitucionais() {
+    $$('[data-form-atendimento]').forEach(formAtendimento);
     // ícones escritos no HTML como <i data-ico="nome" data-tam="24"></i>
     const icones = (raiz) => $$('[data-ico]', raiz).forEach((el) => { el.outerHTML = ico(el.dataset.ico, Number(el.dataset.tam) || 24, el.className); });
     icones(document);
@@ -780,13 +842,22 @@
       if (campo) { campo.value = valor; campo.dispatchEvent(new Event('change', { bubbles: true })); }
     });
 
-    // Blog: filtro por tema
-    const chips = $('#temas');
-    if (chips) chips.addEventListener('click', (e) => {
-      const b = e.target.closest('button');
-      if (!b) return;
-      $$('button', chips).forEach((x) => x.setAttribute('aria-pressed', x === b));
-      $$('.post[data-tema]').forEach((p) => { p.hidden = b.dataset.tema !== 'todos' && p.dataset.tema !== b.dataset.tema; });
+    // Filtro por tema: categorias do blog (coluna lateral) e abas das perguntas do Clube. Os botões com data-tema
+    // dentro de [data-filtro="#area"] mostram só os itens da área com o mesmo data-tema ("todos" mostra tudo).
+    // ?tema= na URL abre já filtrado (links de categoria na página do artigo).
+    $$('[data-filtro]').forEach((grupo) => {
+      const area = $(grupo.dataset.filtro);
+      const titulo = grupo.dataset.titulo ? $(grupo.dataset.titulo) : null;
+      const padrao = titulo ? titulo.textContent : '';
+      const filtrar = (b) => {
+        $$('button[data-tema]', grupo).forEach((x) => x.setAttribute('aria-pressed', x === b));
+        $$('[data-tema]', area).forEach((p) => { p.hidden = b.dataset.tema !== 'todos' && p.dataset.tema !== b.dataset.tema; });
+        if (titulo) titulo.textContent = b.dataset.tema === 'todos' ? padrao : b.dataset.nome;
+      };
+      grupo.addEventListener('click', (e) => { const b = e.target.closest('button[data-tema]'); if (b) filtrar(b); });
+      const pedido = params.get('tema') && $(`button[data-tema="${CSS.escape(params.get('tema'))}"]`, grupo);
+      const inicial = pedido || $('button[aria-pressed="true"]', grupo);
+      if (inicial) filtrar(inicial);
     });
   }
 
@@ -853,12 +924,12 @@
   if (pagina === 'produto') paginaProduto();
   paginasInstitucionais();
   atualizar();
-  // Link direto do mapa da loja (sitemap.html): abre o orçamento já com um exemplo, se estiver vazio
-  if (location.hash === '#orcamento') {
+  // Link direto do mapa da loja (sitemap.html): abre o carrinho já com um exemplo, se estiver vazio
+  if (location.hash === '#carrinho' || location.hash === '#orcamento') {
     if (!orc.length) {
       [['cabo-flexivel-450-750v-lamesa-rolo-100-m', 2], ['disjuntor-unipolar-din-3-ka-tramontina', 6], ['tomada-2p-t-10a-250v-linha-aria-tramontina', 10]]
         .forEach(([slug, qtd]) => adicionar(slug, opcoesPadrao(produto(slug)), qtd));
-      avisar('Orçamento de exemplo carregado.');
+      avisar('Carrinho de exemplo carregado.');
     }
     abrir('gaveta-orc');
   }

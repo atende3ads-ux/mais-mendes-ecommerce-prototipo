@@ -906,3 +906,70 @@ a.cartao:hover { border-color: var(--preto); transform: translateY(-2px); }
   .vaga h3 { font-size: 20px; }
 }
 main section[id] { scroll-margin-top: 60px; }
+
+/* =====================================================================
+   Retorno do cliente (02/12/2026): formulário de atendimento, vitrines por
+   categoria na home, Clube completo e blog com categorias ao lado
+   ===================================================================== */
+
+/* ---------- Formulário de atendimento ---------- */
+.obrig { color: var(--laranja-escuro); font-weight: 700; }
+fieldset.campo { margin: 0; padding: 0; border: 0; min-width: 0; }
+fieldset.campo legend.rotulo { padding: 0; margin-bottom: 6px; }
+.form .pilulas span { min-height: 48px; }
+.campo-check a { color: var(--preto); font-weight: 700; text-decoration: underline; text-decoration-color: var(--laranja); text-underline-offset: 3px; }
+
+/* ---------- Home: vitrines por categoria ---------- */
+.vitrine-subs { margin: -12px 0 24px; }
+.secao-cinza .vitrine-subs a { background: var(--branco); }
+
+/* ---------- Clube ---------- */
+.nivel-inclui { margin: 4px 0 10px; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--cinza-medio); }
+.nivel li small { color: var(--cinza-medio); }
+.nivel li .confirmar { font-size: 12px; white-space: nowrap; }
+.tabela-niveis th:not(:first-child), .tabela-niveis td { text-align: center; }
+.tabela-niveis .col-ouro { background: #FFF4E2; }
+.tabela-niveis thead .col-ouro { background: var(--laranja); color: var(--preto); }
+.tabela-niveis tbody th { white-space: nowrap; }
+.tabela-niveis td .ico { display: inline-block; vertical-align: -3px; margin-right: 2px; }
+.dinamica { display: grid; }
+.dinamica .foto-inst { height: auto; aspect-ratio: 4 / 3; }
+.dinamica-caixa { position: relative; margin: -72px 24px 0; padding: 26px 26px 24px; border-radius: 16px 16px 48px 16px; background: var(--preto); color: #D9D9D9; box-shadow: 0 18px 40px rgba(0,0,0,.18); }
+.dinamica-caixa h3 { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; font-size: 22px; letter-spacing: -.04em; text-transform: uppercase; color: var(--branco); }
+.dinamica-caixa h3 .ico, .dinamica-caixa li .ico { color: var(--laranja); flex: none; }
+.dinamica-caixa ul { display: grid; gap: 10px; font-size: 15px; }
+.dinamica-caixa li { display: flex; gap: 10px; align-items: flex-start; }
+.abas { margin-bottom: 12px; }
+
+/* ---------- Blog: categorias ao lado ---------- */
+.blog { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 56px; padding-top: 56px; padding-bottom: 96px; align-items: start; }
+.blog > * { min-width: 0; }
+.blog-lateral { position: sticky; top: 150px; }
+.artigo-lateral .blog-lateral { position: static; }
+.blog-lateral h2 { margin-bottom: 10px; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--preto); }
+.blog-cats { display: grid; gap: 2px; }
+.blog-cats button, .blog-cats a { display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; min-height: 44px; padding: 0 14px; border-radius: var(--raio); font-size: 15px; color: var(--cinza); text-align: left; }
+.blog-cats small { font-size: 13px; color: var(--cinza-medio); }
+.blog-cats button:hover, .blog-cats a:hover { background: var(--cinza-claro); color: var(--preto); }
+.blog-cats [aria-pressed="true"], .blog-cats .atual { background: var(--preto); color: var(--branco); font-weight: 700; }
+.blog-cats [aria-pressed="true"] small, .blog-cats .atual small { color: #BDBDBD; }
+.blog .posts { margin-top: 0; }
+.blog-lateral .ajuda-contato .btn { padding-left: 12px; padding-right: 12px; white-space: nowrap; }
+
+@media (max-width: 1100px) {
+  .blog { grid-template-columns: 210px minmax(0, 1fr); gap: 32px; }
+  .blog .post-destaque { grid-template-columns: 1fr; gap: 16px; }
+}
+@media (max-width: 820px) {
+  .blog { grid-template-columns: 1fr; gap: 20px; padding-top: 24px; padding-bottom: 64px; }
+  .blog > .blog-lateral { position: static; }
+  .blog > .blog-lateral h2 { display: none; }
+  .blog > .blog-lateral .blog-cats { display: flex; gap: 8px; margin: 0 -24px; padding: 0 24px 4px; overflow-x: auto; scrollbar-width: none; }
+  .blog > .blog-lateral .blog-cats::-webkit-scrollbar { display: none; }
+  .blog > .blog-lateral .blog-cats button { flex: none; width: auto; min-height: 40px; border: 1.5px solid #CFCFCF; border-radius: var(--raio-btn); white-space: nowrap; }
+  .blog > .blog-lateral .blog-cats [aria-pressed="true"] { border-color: var(--preto); }
+  .dinamica-caixa { margin: -48px 12px 0; padding: 22px; }
+  .tabela-niveis th:not(:first-child), .tabela-niveis td { text-align: left; }
+  .tabela-niveis .col-ouro { background: none; }
+  .tabela-niveis tbody th { white-space: normal; }
+}

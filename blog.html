@@ -9,13 +9,15 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap">
-  <link rel="stylesheet" href="assets/css/style.css?v=20261116a">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261202a">
 </head>
 <body data-pagina="blog">
   <div id="cabecalho"></div>
 
   <!-- Blog (recurso nativo da Nuvemshop). Títulos: artigos publicados no blog atual (WordPress), consultado em 29/10/2026.
-       Resumos e tempos de leitura são de exemplo. Onde o blog vai ficar (loja ou subdomínio) está em aberto. -->
+       Resumos e tempos de leitura são de exemplo. Onde o blog vai ficar (loja ou subdomínio) está em aberto.
+       Retorno do cliente em 02/12/2026: categorias numa coluna ao lado da lista (no celular, viram uma faixa de
+       botões acima dos artigos). Cada categoria abre a lista filtrada; na loja, a página da categoria do blog. -->
   <main id="conteudo">
     <section class="pag-hero pag-hero-sem-foto">
       <div class="container">
@@ -25,8 +27,20 @@
       </div>
     </section>
 
-    <section class="secao secao-m">
-      <div class="container">
+    <div class="container blog">
+      <aside class="blog-lateral" aria-label="Categorias do blog">
+        <h2>Categorias</h2>
+        <nav class="blog-cats" data-filtro="#posts" data-titulo="#todos-titulo">
+          <button aria-pressed="true" data-tema="todos">Todos os artigos <small>6</small></button>
+          <button aria-pressed="false" data-tema="novidades" data-nome="Novidades">Novidades <small>2</small></button>
+          <button aria-pressed="false" data-tema="automacao" data-nome="Automação e comando">Automação e comando <small>2</small></button>
+          <button aria-pressed="false" data-tema="iluminacao" data-nome="Iluminação">Iluminação <small>2</small></button>
+        </nav>
+        <div class="ajuda-contato"><strong>Dúvida na hora de escolher?</strong>Fale com quem entende de obra antes de comprar.
+          <a class="btn btn-escuro btn-p" href="#" data-acao="zap"><i data-ico="whatsapp" data-tam="18"></i> Chamar no WhatsApp</a></div>
+      </aside>
+
+      <div class="blog-lista">
         <a class="post post-destaque" href="empresas.html#crea">
           <div class="post-img"><img src="assets/img/empresa/fachada.jpg" alt="" width="1600" height="1200" style="object-position:50% 35%"><span class="tag"><span>Novidades</span></span></div>
           <div>
@@ -36,19 +50,9 @@
             <span class="link-seta" style="margin-top:16px">Ler artigo</span>
           </div>
         </a>
-      </div>
-    </section>
 
-    <section class="secao secao-cinza secao-m" aria-labelledby="todos-titulo">
-      <div class="container">
-        <div class="sec-cab"><h2 class="sec-titulo" id="todos-titulo">Todos os artigos</h2></div>
-        <div class="chips" id="temas" role="group" aria-label="Filtrar por tema">
-          <button aria-pressed="true" data-tema="todos">Todos</button>
-          <button aria-pressed="false" data-tema="novidades">Novidades</button>
-          <button aria-pressed="false" data-tema="automacao">Automação e comando</button>
-          <button aria-pressed="false" data-tema="iluminacao">Iluminação</button>
-        </div>
-        <div class="posts">
+        <div class="sec-cab" style="margin:56px 0 0"><h2 class="sec-titulo" id="todos-titulo" aria-live="polite">Todos os artigos</h2></div>
+        <div class="posts" id="posts">
           <a class="post" data-tema="automacao" href="artigo.html">
             <div class="post-img"><img class="contain" src="assets/img/produtos/contator-tramontina.jpg" alt="" width="800" height="800" loading="lazy"><span class="tag"><span>Automação</span></span></div>
             <p class="post-data">5 min de leitura</p>
@@ -87,7 +91,7 @@
           </a>
         </div>
       </div>
-    </section>
+    </div>
 
     <section class="secao news">
       <div class="container">
@@ -105,7 +109,7 @@
 
   <footer class="rodape" id="rodape"></footer>
 
-  <script src="assets/js/data.js?v=20261116a"></script>
-  <script src="assets/js/app.js?v=20261116a"></script>
+  <script src="assets/js/data.js?v=20261202a"></script>
+  <script src="assets/js/app.js?v=20261202a"></script>
 </body>
 </html>

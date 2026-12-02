@@ -9,12 +9,13 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap">
-  <link rel="stylesheet" href="assets/css/style.css?v=20261116a">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261202a">
 </head>
 <body data-pagina="artigo">
   <div id="cabecalho"></div>
 
-  <!-- Modelo de artigo do blog: texto, imagem e "Produtos citados" com botão de adicionar ao orçamento.
+  <!-- Modelo de artigo do blog: texto, imagem, "Produtos citados" com botão de adicionar ao carrinho e as
+       categorias do blog na coluna lateral (retorno do cliente em 02/12/2026).
        O texto abaixo é de exemplo, só para o layout; o artigo real vem do blog atual. -->
   <main id="conteudo">
     <div class="container">
@@ -46,6 +47,15 @@
           <h2 class="sec-titulo" style="font-size:20px">Compre o que você leu</h2>
           <div data-produtos="contator-tripolar-220vca-tramontina,contator-tripolar-220vca-sibratec,chave-reversora-comutadora-lw28-32a-4-polos-sibratec,disjuntor-unipolar-din-10-ka-elitek" style="display:grid;gap:12px"></div>
           <a class="btn btn-linha btn-p" href="categoria.html?c=automacao-inteligente">Ver Automação Inteligente</a>
+          <div class="blog-lateral" style="margin-top:16px">
+            <h2>Categorias do blog</h2>
+            <nav class="blog-cats" aria-label="Categorias do blog">
+              <a href="blog.html">Todos os artigos <small>6</small></a>
+              <a href="blog.html?tema=novidades">Novidades <small>2</small></a>
+              <a href="blog.html?tema=automacao" class="atual">Automação e comando <small>2</small></a>
+              <a href="blog.html?tema=iluminacao">Iluminação <small>2</small></a>
+            </nav>
+          </div>
         </aside>
       </div>
     </div>
@@ -70,7 +80,7 @@
 
   <footer class="rodape" id="rodape"></footer>
 
-  <script src="assets/js/data.js?v=20261116a"></script>
-  <script src="assets/js/app.js?v=20261116a"></script>
+  <script src="assets/js/data.js?v=20261202a"></script>
+  <script src="assets/js/app.js?v=20261202a"></script>
 </body>
 </html>

@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap">
-  <link rel="stylesheet" href="assets/css/style.css?v=20261116a">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261202a">
 </head>
 <body data-pagina="home">
   <div id="cabecalho"></div>
@@ -26,7 +26,7 @@
           <div class="container">
             <span class="tag"><span>Elétrica · Hidráulica · Iluminação · Ferramentas</span></span>
             <h1>Sua obra com preço, frete e prazo <em>na hora</em></h1>
-            <p>Monte seu orçamento em minutos, sem cadastro e sem esperar retorno.</p>
+            <p>Escolha, veja o frete e finalize a compra em minutos, sem esperar retorno de orçamento.</p>
             <div class="hero-botoes">
               <a class="btn btn-primario" href="categoria.html">Ver produtos</a>
               <a class="btn btn-linha-claro" href="#como-funciona">Como funciona</a>
@@ -94,7 +94,7 @@
       <div class="container">
         <div class="sec-cab">
           <div>
-            <h2 class="sec-titulo">Orçamento pronto em 3 passos</h2>
+            <h2 class="sec-titulo">Sua compra em 3 passos</h2>
             <p class="sec-sub">Tão simples quanto pedir no balcão, só que sem fila.</p>
           </div>
         </div>
@@ -112,11 +112,11 @@
           <div class="passo">
             <div class="passo-n">03</div>
             <h3>Confira o total e finalize</h3>
-            <p>Pague com Pix, cartão ou boleto, ou envie o orçamento para o nosso WhatsApp.</p>
+            <p>Pague com Pix, cartão ou boleto e receba na obra ou retire na loja.</p>
           </div>
         </div>
         <div class="passos-cta">
-          <a class="btn btn-escuro" href="categoria.html">Começar meu orçamento</a>
+          <a class="btn btn-escuro" href="categoria.html">Começar a comprar</a>
           <p>O total acompanha você durante toda a navegação.</p>
         </div>
       </div>
@@ -158,6 +158,33 @@
       <div class="container">
         <div class="sec-cab"><h2 class="sec-titulo">Compre por categoria</h2></div>
         <div class="cats" id="categorias"></div>
+      </div>
+    </section>
+
+    <!-- Vitrines por categoria (retorno do cliente em 02/12/2026: "sentimos falta das categorias principais na home,
+         como Elétrica e Hidráulica; teremos autonomia para definir qual categoria aparece?"). No tema, cada vitrine é
+         uma seção editável no painel: o cliente escolhe a categoria, o título e quantos produtos mostrar, e pode
+         repetir a seção para outras categorias. Os produtos vêm do catálogo, com preço e botão de comprar reais
+         (nada escrito à mão no código). Os atalhos embaixo do título são as subcategorias. -->
+    <section class="secao secao-g" aria-labelledby="vitrine-eletrica">
+      <div class="container">
+        <div class="sec-cab">
+          <h2 class="sec-titulo" id="vitrine-eletrica">Material elétrico</h2>
+          <a class="link-seta" href="categoria.html?c=material-eletrico">Ver tudo em Elétrica</a>
+        </div>
+        <nav class="indice vitrine-subs" data-subs="material-eletrico" aria-label="Subcategorias de material elétrico"></nav>
+        <div class="grade rolagem" data-produtos="cabo-flexivel-450-750v-lamesa-rolo-100-m,disjuntor-unipolar-din-3-ka-tramontina,tomada-2p-t-10a-250v-linha-aria-tramontina,cabo-flexivel-750v-luxpremium-rolo-100-m,disjuntor-unipolar-din-10-ka-elitek,conjunto-tomada-2p-t-10a-250v-linha-liz-tramontina,tomada-2p-t-10a-linha-ideale-pluzie-de-embutir-4x2,tomada-2p-t-10a-linha-matiz-pluzie-com-placa"></div>
+      </div>
+    </section>
+
+    <section class="secao secao-g secao-cinza" aria-labelledby="vitrine-hidraulica">
+      <div class="container">
+        <div class="sec-cab">
+          <h2 class="sec-titulo" id="vitrine-hidraulica">Material hidráulico</h2>
+          <a class="link-seta" href="categoria.html?c=material-hidraulico">Ver tudo em Hidráulica</a>
+        </div>
+        <nav class="indice vitrine-subs" data-subs="material-hidraulico" aria-label="Subcategorias de material hidráulico"></nav>
+        <div class="grade rolagem" data-produtos="tubo-pvc-esgoto-primario-100-mm-krona-barra-6-m,joelho-90-pvc-soldavel-25-mm-krona,vaso-sanitario-com-caixa-acoplada-oval-sabara-icasa-branco,tubo-pvc-esgoto-100-mm-duropvc-nbr-5688,joelho-90-pvc-esgoto-100-mm-pevesul,vaso-sanitario-com-caixa-acoplada-oval-diva-onix,joelho-90-pvc-esgoto-100-mm-duropvc,vaso-sanitario-monobloco-decoralita-branco"></div>
       </div>
     </section>
 
@@ -230,7 +257,7 @@
 
   <footer class="rodape" id="rodape"></footer>
 
-  <script src="assets/js/data.js?v=20261116a"></script>
-  <script src="assets/js/app.js?v=20261116a"></script>
+  <script src="assets/js/data.js?v=20261202a"></script>
+  <script src="assets/js/app.js?v=20261202a"></script>
 </body>
 </html>
